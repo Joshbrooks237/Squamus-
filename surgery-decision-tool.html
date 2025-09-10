@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surgery Decision Support Tool - Tongue Cancer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <span><a href="index.html" style="color: white; text-decoration: none;">Tongue Cancer Hub</a></span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="occult-metastasis-study.html">Occult Study</a></li>
+                    <li><a href="squamous-study.html">SCC Study</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Surgery Decision Support Tool</h1>
+                <p>Helping patients weigh treatment options for occult microscopic metastasis</p>
+                <div class="decision-stats">
+                    <div class="stat">
+                        <span class="number">70%</span>
+                        <span class="label">Overtreatment Rate</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">22%</span>
+                        <span class="label">Occult Disease Found</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">3</span>
+                        <span class="label">Treatment Options</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="section">
+            <div class="container">
+                <div class="decision-overview">
+                    <h2>Understanding Your Treatment Options</h2>
+                    <p>When doctors find no lymph node involvement but there's risk of occult microscopic metastasis, patients face a difficult choice between three main approaches. This tool helps you understand and compare these options based on your specific situation.</p>
+
+                    <div class="decision-context">
+                        <div class="context-card">
+                            <h3><i class="fas fa-question-circle"></i> The Decision Point</h3>
+                            <p>You're here because your cancer shows no clinical signs of spread to lymph nodes (N0), but there's a risk that microscopic cancer cells may be present. This is called occult microscopic metastasis.</p>
+
+                            <h4>Why This Matters:</h4>
+                            <ul>
+                                <li>If occult cells are present, they can lead to regional recurrence</li>
+                                <li>Early treatment of microscopic disease improves cure rates</li>
+                                <li>Missing occult disease can worsen prognosis significantly</li>
+                                <li>Each treatment approach has different risks and benefits</li>
+                            </ul>
+                        </div>
+
+                        <div class="context-card">
+                            <h3><i class="fas fa-balance-scale"></i> The Trade-off</h3>
+                            <p>The challenge is balancing the risk of missing occult disease against the potential complications of unnecessary surgery.</p>
+
+                            <div class="trade-off-visual">
+                                <div class="trade-off-item risk">
+                                    <h5>Risk of Missing Disease</h5>
+                                    <p>If occult cells are present and not treated, regional recurrence is 3-4x more likely</p>
+                                </div>
+                                <div class="trade-off-item benefit">
+                                    <h5>Risk of Unnecessary Surgery</h5>
+                                    <p>70-80% of patients with N0 disease have no occult metastasis</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="personal-assessment">
+                    <h2>Step 1: Your Personal Risk Assessment</h2>
+                    <p>Let's start by understanding your specific risk factors for occult metastasis.</p>
+
+                    <div class="assessment-form">
+                        <div class="form-section">
+                            <h3>Tumor Characteristics</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Tumor Size (T stage):</label>
+                                    <select id="t-stage">
+                                        <option value="">Select...</option>
+                                        <option value="T1">T1 (≤2cm)</option>
+                                        <option value="T2">T2 (2-4cm)</option>
+                                        <option value="T3">T3 (>4cm)</option>
+                                        <option value="T4">T4 (invasion)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Tumor Thickness (mm):</label>
+                                    <input type="number" id="thickness" min="0" max="50" step="0.1" placeholder="e.g., 3.5">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Tumor Differentiation:</label>
+                                    <select id="differentiation">
+                                        <option value="">Select...</option>
+                                        <option value="well">Well differentiated</option>
+                                        <option value="moderate">Moderately differentiated</option>
+                                        <option value="poor">Poorly differentiated</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Location in Tongue:</label>
+                                    <select id="location">
+                                        <option value="">Select...</option>
+                                        <option value="lateral">Lateral border</option>
+                                        <option value="ventral">Ventral surface</option>
+                                        <option value="dorsal">Dorsal surface</option>
+                                        <option value="base">Base of tongue</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Pathological Features</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Perineural Invasion:</label>
+                                    <select id="perineural">
+                                        <option value="">Select...</option>
+                                        <option value="no">Not present</option>
+                                        <option value="yes">Present</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Lymphovascular Invasion:</label>
+                                    <select id="lymphovascular">
+                                        <option value="">Select...</option>
+                                        <option value="no">Not present</option>
+                                        <option value="yes">Present</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Margin Status:</label>
+                                    <select id="margins">
+                                        <option value="">Select...</option>
+                                        <option value="clear">Clear (>5mm)</option>
+                                        <option value="close">Close (1-5mm)</option>
+                                        <option value="positive">Positive</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>HPV Status:</label>
+                                    <select id="hpv">
+                                        <option value="">Select...</option>
+                                        <option value="positive">HPV positive</option>
+                                        <option value="negative">HPV negative</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="assessment-actions">
+                            <button id="calculate-risk-btn" class="btn btn-primary">Calculate My Risk</button>
+                            <button id="reset-form-btn" class="btn btn-secondary">Reset Form</button>
+                        </div>
+                    </div>
+
+                    <div id="risk-results" class="risk-results" style="display: none;">
+                        <h3>Your Personalized Risk Assessment</h3>
+                        <div id="risk-summary"></div>
+                        <div id="risk-breakdown"></div>
+                        <div id="next-steps"></div>
+                    </div>
+                </div>
+
+                <div class="treatment-comparison">
+                    <h2>Step 2: Treatment Options Comparison</h2>
+                    <p>Based on your risk assessment, here are the three main treatment approaches for managing potential occult metastasis.</p>
+
+                    <div class="treatment-cards">
+                        <div class="treatment-card" data-treatment="end">
+                            <div class="treatment-header">
+                                <h3>Elective Neck Dissection</h3>
+                                <div class="treatment-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                            </div>
+
+                            <div class="treatment-content">
+                                <h4>What It Involves:</h4>
+                                <ul>
+                                    <li>Surgical removal of lymph nodes in the neck</li>
+                                    <li>Usually levels I-III (15-30 lymph nodes)</li>
+                                    <li>Performed at the same time as primary tumor surgery</li>
+                                    <li>Requires general anesthesia and hospital stay</li>
+                                </ul>
+
+                                <h4>Pros:</h4>
+                                <div class="pros-list">
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>100% detection rate of occult disease</span>
+                                    </div>
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Definitive treatment if disease found</span>
+                                    </div>
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Single surgery approach</span>
+                                    </div>
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Reduces regional recurrence risk</span>
+                                    </div>
+                                </div>
+
+                                <h4>Cons:</h4>
+                                <div class="cons-list">
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>70-80% of patients have unnecessary surgery</span>
+                                    </div>
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>Higher surgical complications</span>
+                                    </div>
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>Shoulder dysfunction risk</span>
+                                    </div>
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>Lymphedema risk</span>
+                                    </div>
+                                </div>
+
+                                <div class="complication-rates">
+                                    <h5>Complication Rates:</h5>
+                                    <ul>
+                                        <li>Shoulder dysfunction: 10-15%</li>
+                                        <li>Wound infection: 5-10%</li>
+                                        <li>Seroma/hematoma: 5-8%</li>
+                                        <li>Lymphedema: 5-10%</li>
+                                        <li>Nerve injury: 2-5%</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="treatment-card" data-treatment="slnb">
+                            <div class="treatment-header">
+                                <h3>Sentinel Lymph Node Biopsy</h3>
+                                <div class="treatment-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+
+                            <div class="treatment-content">
+                                <h4>What It Involves:</h4>
+                                <ul>
+                                    <li>Injection of radioactive tracer near tumor</li>
+                                    <li>Identification of first draining lymph node(s)</li>
+                                    <li>Targeted removal of 1-3 sentinel nodes</li>
+                                    <li>Pathological examination for microscopic disease</li>
+                                </ul>
+
+                                <h4>Pros:</h4>
+                                <div class="pros-list">
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Minimally invasive approach</span>
+                                    </div>
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Reduces unnecessary neck dissection</span>
+                                    </div>
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>High accuracy (85-95% sensitivity)</span>
+                                    </div>
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Lower complication rates</span>
+                                    </div>
+                                </div>
+
+                                <h4>Cons:</h4>
+                                <div class="cons-list">
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>Requires nuclear medicine facilities</span>
+                                    </div>
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>False negative risk (5-15%)</span>
+                                    </div>
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>May require completion neck dissection if positive</span>
+                                    </div>
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>Learning curve for surgeons</span>
+                                    </div>
+                                </div>
+
+                                <div class="complication-rates">
+                                    <h5>Complication Rates:</h5>
+                                    <ul>
+                                        <li>Seroma: 2-5%</li>
+                                        <li>Wound infection: 2-4%</li>
+                                        <li>Shoulder dysfunction: 1-3%</li>
+                                        <li>Lymphedema: 1-2%</li>
+                                        <li>False negative: 5-15%</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="treatment-card" data-treatment="observation">
+                            <div class="treatment-header">
+                                <h3>Observation / Watchful Waiting</h3>
+                                <div class="treatment-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                            </div>
+
+                            <div class="treatment-content">
+                                <h4>What It Involves:</h4>
+                                <ul>
+                                    <li>No immediate neck surgery</li>
+                                    <li>Regular clinical follow-up</li>
+                                    <li>Periodic imaging studies</li>
+                                    <li>Salvage surgery if recurrence detected</li>
+                                </ul>
+
+                                <h4>Pros:</h4>
+                                <div class="pros-list">
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Avoids unnecessary surgery</span>
+                                    </div>
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>No surgical complications</span>
+                                    </div>
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Better quality of life</span>
+                                    </div>
+                                    <div class="pro-item">
+                                        <i class="fas fa-check"></i>
+                                        <span>Cost-effective approach</span>
+                                    </div>
+                                </div>
+
+                                <h4>Cons:</h4>
+                                <div class="cons-list">
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>Risk of missing occult disease</span>
+                                    </div>
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>Potential for delayed treatment</span>
+                                    </div>
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>More intensive follow-up needed</span>
+                                    </div>
+                                    <div class="con-item">
+                                        <i class="fas fa-times"></i>
+                                        <span>Anxiety about undetected disease</span>
+                                    </div>
+                                </div>
+
+                                <div class="complication-rates">
+                                    <h5>Risks:</h5>
+                                    <ul>
+                                        <li>Regional recurrence: 15-25%</li>
+                                        <li>Delayed salvage surgery: More complex</li>
+                                        <li>Psychological stress: Moderate to high</li>
+                                        <li>Follow-up costs: Higher long-term</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="treatment-selector">
+                        <h3>Which Option Appeals Most to You?</h3>
+                        <div class="selector-buttons">
+                            <button class="treatment-select-btn" data-treatment="end">Elective Neck Dissection</button>
+                            <button class="treatment-select-btn" data-treatment="slnb">Sentinel Lymph Node Biopsy</button>
+                            <button class="treatment-select-btn" data-treatment="observation">Observation</button>
+                        </div>
+                        <div id="selection-feedback" class="selection-feedback"></div>
+                    </div>
+                </div>
+
+                <div class="quality-of-life">
+                    <h2>Step 3: Quality of Life Considerations</h2>
+                    <p>Understanding how each treatment option might affect your daily life and long-term well-being.</p>
+
+                    <div class="qol-comparison">
+                        <div class="qol-aspect">
+                            <h3><i class="fas fa-clock"></i> Recovery Time</h3>
+                            <div class="qol-options">
+                                <div class="qol-option">
+                                    <strong>END:</strong> 2-4 weeks recovery, 2-3 months full return to activities
+                                </div>
+                                <div class="qol-option">
+                                    <strong>SLNB:</strong> 1-2 weeks recovery, 4-6 weeks full return to activities
+                                </div>
+                                <div class="qol-option">
+                                    <strong>Observation:</strong> Minimal recovery, immediate return to normal activities
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="qol-aspect">
+                            <h3><i class="fas fa-dumbbell"></i> Physical Function</h3>
+                            <div class="qol-options">
+                                <div class="qol-option">
+                                    <strong>END:</strong> Shoulder weakness (10-15%), reduced arm mobility, potential lymphedema
+                                </div>
+                                <div class="qol-option">
+                                    <strong>SLNB:</strong> Minimal impact on shoulder function, rare lymphedema
+                                </div>
+                                <div class="qol-option">
+                                    <strong>Observation:</strong> No physical limitations from neck treatment
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="qol-aspect">
+                            <h3><i class="fas fa-brain"></i> Psychological Impact</h3>
+                            <div class="qol-options">
+                                <div class="qol-option">
+                                    <strong>END:</strong> Peace of mind from definitive treatment, but surgical anxiety
+                                </div>
+                                <div class="qol-option">
+                                    <strong>SLNB:</strong> Moderate anxiety about biopsy results, relief if negative
+                                </div>
+                                <div class="qol-option">
+                                    <strong>Observation:</strong> Ongoing anxiety about undetected disease, frequent monitoring
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="qol-aspect">
+                            <h3><i class="fas fa-dollar-sign"></i> Cost Considerations</h3>
+                            <div class="qol-options">
+                                <div class="qol-option">
+                                    <strong>END:</strong> Single procedure cost, but higher immediate expense
+                                </div>
+                                <div class="qol-option">
+                                    <strong>SLNB:</strong> Nuclear medicine cost + surgery, intermediate expense
+                                </div>
+                                <div class="qol-option">
+                                    <strong>Observation:</strong> Lower initial cost, but higher long-term monitoring expenses
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="decision-facilitation">
+                    <h2>Step 4: Facilitating Your Doctor Discussion</h2>
+                    <p>Use these tools to prepare for and document your conversations with your healthcare team.</p>
+
+                    <div class="discussion-tools">
+                        <div class="tool-section">
+                            <h3><i class="fas fa-clipboard-list"></i> Questions to Ask Your Doctor</h3>
+                            <div class="questions-list">
+                                <div class="question-category">
+                                    <h4>About My Specific Risk:</h4>
+                                    <ul>
+                                        <li>What is my estimated risk of occult metastasis based on my tumor characteristics?</li>
+                                        <li>How do my risk factors compare to other patients you've treated?</li>
+                                        <li>What is the evidence supporting the risk assessment?</li>
+                                    </ul>
+                                </div>
+
+                                <div class="question-category">
+                                    <h4>About Treatment Options:</h4>
+                                    <ul>
+                                        <li>What are the pros and cons of each approach for my situation?</li>
+                                        <li>What is your experience with each treatment option?</li>
+                                        <li>How do success rates compare between the options?</li>
+                                    </ul>
+                                </div>
+
+                                <div class="question-category">
+                                    <h4>About Outcomes and Follow-up:</h4>
+                                    <ul>
+                                        <li>What are the expected outcomes for each option?</li>
+                                        <li>How will we monitor for recurrence?</li>
+                                        <li>What happens if we choose observation and later find disease?</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tool-section">
+                            <h3><i class="fas fa-sticky-note"></i> Personal Notes & Preferences</h3>
+                            <div class="notes-section">
+                                <div class="notes-inputs">
+                                    <div class="note-group">
+                                        <label>My main concerns about treatment:</label>
+                                        <textarea id="concerns" placeholder="What worries you most about each option?"></textarea>
+                                    </div>
+
+                                    <div class="note-group">
+                                        <label>My lifestyle priorities:</label>
+                                        <textarea id="priorities" placeholder="What aspects of daily life are most important to you?"></textarea>
+                                    </div>
+
+                                    <div class="note-group">
+                                        <label>My preferred treatment approach:</label>
+                                        <textarea id="preferred" placeholder="Based on the information, which option appeals to you most and why?"></textarea>
+                                    </div>
+
+                                    <div class="note-group">
+                                        <label>Questions for my doctor:</label>
+                                        <textarea id="questions" placeholder="Specific questions you want to ask your healthcare team"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="notes-actions">
+                                    <button id="save-notes-btn" class="btn btn-primary">Save My Notes</button>
+                                    <button id="print-notes-btn" class="btn btn-secondary">Print for Discussion</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="decision-summary">
+                    <h2>Step 5: Your Decision Summary</h2>
+                    <p>Review your preferences and prepare to discuss with your healthcare team.</p>
+
+                    <div id="final-summary" class="final-summary">
+                        <div class="summary-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Complete the steps above to generate your personalized decision summary</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Risk Assessment Modal -->
+    <div id="risk-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Detailed Risk Assessment</h3>
+            <div id="detailed-risk-content"></div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Back to Resources</h4>
+                    <p><a href="occult-metastasis-study.html" style="color: #ecf0f1;">Return to Occult Metastasis Study</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Important Note</h4>
+                    <p>This tool provides educational information to help you understand your options. Always discuss your specific situation with your healthcare team.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support Resources</h4>
+                    <p>Cancer support organizations can help you navigate these decisions</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Tongue Cancer Decision Support Tool - For educational purposes only</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="surgery-decision-tool.js"></script>
+</body>
+</html>
