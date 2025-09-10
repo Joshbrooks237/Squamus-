@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCC Research Database - Tongue Cancer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-search"></i>
+                    <span><a href="index.html" style="color: white; text-decoration: none;">Tongue Cancer Hub</a></span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="squamous-study.html">Study Guide</a></li>
+                    <li><a href="index.html#diagnosis">Diagnosis</a></li>
+                    <li><a href="index.html#treatment">Treatment</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);">
+        <div class="container">
+            <div class="hero-content">
+                <h1>SCC Research Database</h1>
+                <p>Comprehensive collection of scientific literature, clinical trials, and research resources for squamous cell carcinoma</p>
+                <div class="search-stats">
+                    <div class="stat">
+                        <span class="number">10,000+</span>
+                        <span class="label">Research Papers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">500+</span>
+                        <span class="label">Active Trials</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">50+</span>
+                        <span class="label">Key Databases</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="section">
+            <div class="container">
+                <div class="research-tools">
+                    <h2>Research Tools & Resources</h2>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>Advanced Search</h3>
+                            <p>Multi-database search with filters for year, journal, and study type</p>
+                            <button class="tool-btn" onclick="showSearchModal()">Open Search</button>
+                        </div>
+
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h3>Clinical Trials</h3>
+                            <p>Find ongoing SCC research studies and clinical trials</p>
+                            <button class="tool-btn" onclick="showTrialsModal()">Browse Trials</button>
+                        </div>
+
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Research Analytics</h3>
+                            <p>Visualize research trends and citation networks</p>
+                            <button class="tool-btn" onclick="showAnalyticsModal()">View Analytics</button>
+                        </div>
+
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Expert Network</h3>
+                            <p>Connect with SCC researchers and specialists</p>
+                            <button class="tool-btn" onclick="showNetworkModal()">Find Experts</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-databases">
+                    <h2>Essential Research Databases</h2>
+                    <div class="database-grid">
+                        <div class="database-card">
+                            <h3><i class="fas fa-database"></i> PubMed</h3>
+                            <p>Primary database for biomedical literature</p>
+                            <ul>
+                                <li>30+ million citations</li>
+                                <li>Free full-text access</li>
+                                <li>Advanced search filters</li>
+                                <li>Clinical queries tool</li>
+                            </ul>
+                            <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" class="db-link">Access PubMed</a>
+                        </div>
+
+                        <div class="database-card">
+                            <h3><i class="fas fa-microscope"></i> ClinicalTrials.gov</h3>
+                            <p>Registry of clinical trials worldwide</p>
+                            <ul>
+                                <li>Active SCC trials</li>
+                                <li>Recruitment status</li>
+                                <li>Study protocols</li>
+                                <li>Results database</li>
+                            </ul>
+                            <a href="https://clinicaltrials.gov" target="_blank" class="db-link">Access Trials</a>
+                        </div>
+
+                        <div class="database-card">
+                            <h3><i class="fas fa-dna"></i> COSMIC</h3>
+                            <p>Catalogue of Somatic Mutations in Cancer</p>
+                            <ul>
+                                <li>SCC mutation data</li>
+                                <li>Gene expression profiles</li>
+                                <li>Drug sensitivity data</li>
+                                <li>Biomarker discovery</li>
+                            </ul>
+                            <a href="https://cancer.sanger.ac.uk/cosmic" target="_blank" class="db-link">Access COSMIC</a>
+                        </div>
+
+                        <div class="database-card">
+                            <h3><i class="fas fa-brain"></i> TCGA</h3>
+                            <p>The Cancer Genome Atlas - Head & Neck</p>
+                            <ul>
+                                <li>Multi-omics data</li>
+                                <li>500+ HNSCC samples</li>
+                                <li>Genomic alterations</li>
+                                <li>Survival correlations</li>
+                            </ul>
+                            <a href="https://portal.gdc.cancer.gov" target="_blank" class="db-link">Access TCGA</a>
+                        </div>
+
+                        <div class="database-card">
+                            <h3><i class="fas fa-file-medical"></i> Cochrane Library</h3>
+                            <p>Systematic reviews and meta-analyses</p>
+                            <ul>
+                                <li>Evidence-based reviews</li>
+                                <li>Treatment comparisons</li>
+                                <li>Clinical guidelines</li>
+                                <li>Risk assessment tools</li>
+                            </ul>
+                            <a href="https://www.cochranelibrary.com" target="_blank" class="db-link">Access Cochrane</a>
+                        </div>
+
+                        <div class="database-card">
+                            <h3><i class="fas fa-graduation-cap"></i> Web of Science</h3>
+                            <p>Citation indexing and impact metrics</p>
+                            <ul>
+                                <li>Citation tracking</li>
+                                <li>Impact factor data</li>
+                                <li>Research networks</li>
+                                <li>Trend analysis</li>
+                            </ul>
+                            <a href="https://clarivate.com/webofscience" target="_blank" class="db-link">Access Web of Science</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="research-methodology">
+                    <h2>Research Methodology Guide</h2>
+                    <div class="methodology-sections">
+                        <div class="methodology-card">
+                            <h3>Systematic Literature Review</h3>
+                            <div class="methodology-content">
+                                <h4>Steps:</h4>
+                                <ol>
+                                    <li><strong>Define Research Question:</strong> PICO framework (Population, Intervention, Comparison, Outcome)</li>
+                                    <li><strong>Develop Search Strategy:</strong> Keywords, MeSH terms, Boolean operators</li>
+                                    <li><strong>Select Databases:</strong> PubMed, Cochrane, Embase, Web of Science</li>
+                                    <li><strong>Apply Inclusion/Exclusion:</strong> Clear criteria for study selection</li>
+                                    <li><strong>Quality Assessment:</strong> Use appropriate tools (Cochrane, GRADE)</li>
+                                    <li><strong>Data Extraction:</strong> Standardized forms and software</li>
+                                    <li><strong>Synthesis:</strong> Narrative synthesis or meta-analysis</li>
+                                </ol>
+
+                                <h4>Search Strategy Example:</h4>
+                                <div class="search-example">
+                                    <code>
+                                        ("squamous cell carcinoma" OR "SCC") AND ("tongue" OR "oral tongue") AND ("treatment" OR "therapy")<br>
+                                        Filters: Humans, English, 2010-2024
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="methodology-card">
+                            <h3>Critical Appraisal Tools</h3>
+                            <div class="methodology-content">
+                                <h4>For Different Study Types:</h4>
+                                <ul>
+                                    <li><strong>RCTs:</strong> Cochrane Risk of Bias Tool</li>
+                                    <li><strong>Cohort Studies:</strong> Newcastle-Ottawa Scale</li>
+                                    <li><strong>Case-Control:</strong> STROBE checklist</li>
+                                    <li><strong>Diagnostic:</strong> QUADAS-2 tool</li>
+                                    <li><strong>Systematic Reviews:</strong> AMSTAR-2</li>
+                                </ul>
+
+                                <h4>Quality Assessment Checklist:</h4>
+                                <ul>
+                                    <li>Clear research question/objective</li>
+                                    <li>Appropriate study design</li>
+                                    <li>Sample size justification</li>
+                                    <li>Valid measurement methods</li>
+                                    <li>Appropriate statistical analysis</li>
+                                    <li>Clear reporting of results</li>
+                                    <li>Discussion of limitations</li>
+                                    <li>Generalizability of findings</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="methodology-card">
+                            <h3>Statistical Analysis</h3>
+                            <div class="methodology-content">
+                                <h4>Common Tests in SCC Research:</h4>
+                                <ul>
+                                    <li><strong>Survival Analysis:</strong> Kaplan-Meier, Cox proportional hazards</li>
+                                    <li><strong>Comparative:</strong> t-test, ANOVA, Chi-square</li>
+                                    <li><strong>Correlation:</strong> Pearson/Spearman correlation</li>
+                                    <li><strong>Regression:</strong> Linear, logistic, multivariate</li>
+                                    <li><strong>Meta-analysis:</strong> Fixed/random effects models</li>
+                                </ul>
+
+                                <h4>Key Metrics:</h4>
+                                <ul>
+                                    <li><strong>Overall Survival (OS):</strong> Time from diagnosis to death</li>
+                                    <li><strong>Disease-Free Survival (DFS):</strong> Time to recurrence</li>
+                                    <li><strong>Progression-Free Survival (PFS):</strong> Time to progression</li>
+                                    <li><strong>Hazard Ratio (HR):</strong> Relative risk over time</li>
+                                    <li><strong>Odds Ratio (OR):</strong> Association strength</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="emerging-research">
+                    <h2>Emerging Research Areas</h2>
+                    <div class="emerging-grid">
+                        <div class="emerging-card">
+                            <h3><i class="fas fa-robot"></i> Artificial Intelligence</h3>
+                            <ul>
+                                <li>Machine learning for diagnosis</li>
+                                <li>Predictive modeling for outcomes</li>
+                                <li>Automated pathology analysis</li>
+                                <li>Radiomics and imaging AI</li>
+                            </ul>
+                        </div>
+
+                        <div class="emerging-card">
+                            <h3><i class="fas fa-dna"></i> Precision Medicine</h3>
+                            <ul>
+                                <li>Targeted therapies based on mutations</li>
+                                <li>Biomarker-driven treatment selection</li>
+                                <li>Immunotherapy response prediction</li>
+                                <li>Pharmacogenomics</li>
+                            </ul>
+                        </div>
+
+                        <div class="emerging-card">
+                            <h3><i class="fas fa-virus"></i> Microbiome Research</h3>
+                            <ul>
+                                <li>Oral microbiome in SCC development</li>
+                                <li>Microbiome-based diagnostics</li>
+                                <li>Probiotics for prevention</li>
+                                <li>Antibiotic effects on treatment</li>
+                            </ul>
+                        </div>
+
+                        <div class="emerging-card">
+                            <h3><i class="fas fa-brain"></i> Liquid Biopsies</h3>
+                            <ul>
+                                <li>Circulating tumor DNA (ctDNA)</li>
+                                <li>Early detection biomarkers</li>
+                                <li>Treatment response monitoring</li>
+                                <li>Minimal residual disease detection</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="study-resources">
+                    <h2>Educational Resources</h2>
+                    <div class="resources-grid">
+                        <div class="resource-card">
+                            <h3>Online Courses</h3>
+                            <ul>
+                                <li><a href="https://www.coursera.org" target="_blank">Coursera: Cancer Biology</a></li>
+                                <li><a href="https://www.edx.org" target="_blank">edX: Genomic Medicine</a></li>
+                                <li><a href="https://www.futurelearn.com" target="_blank">FutureLearn: Oncology</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="resource-card">
+                            <h3>Journals</h3>
+                            <ul>
+                                <li><a href="https://www.nature.com/bjc" target="_blank">British Journal of Cancer</a></li>
+                                <li><a href="https://clincancerres.aacrjournals.org" target="_blank">Clinical Cancer Research</a></li>
+                                <li><a href="https://www.sciencedirect.com/journal/oral-oncology" target="_blank">Oral Oncology</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="resource-card">
+                            <h3>Professional Societies</h3>
+                            <ul>
+                                <li><a href="https://www.asco.org" target="_blank">American Society of Clinical Oncology</a></li>
+                                <li><a href="https://www.aacr.org" target="_blank">American Association for Cancer Research</a></li>
+                                <li><a href="https://www.ahns.info" target="_blank">American Head & Neck Society</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Back to Study Guide</h4>
+                    <p><a href="squamous-study.html" style="color: #ecf0f1;">Return to SCC Study Guide</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Research Ethics</h4>
+                    <p>Always cite sources properly and maintain research integrity</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Stay Updated</h4>
+                    <p>Follow major oncology journals and conferences</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Tongue Cancer Research Database - Squamous Cell Carcinoma</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal containers for interactive tools -->
+    <div id="search-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Advanced Literature Search</h3>
+            <div class="search-form">
+                <input type="text" id="search-query" placeholder="Enter search terms...">
+                <select id="database-select">
+                    <option value="pubmed">PubMed</option>
+                    <option value="clinicaltrials">ClinicalTrials.gov</option>
+                    <option value="cochrane">Cochrane Library</option>
+                </select>
+                <button id="execute-search" class="btn btn-primary">Search</button>
+            </div>
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </div>
+
+    <script src="squamous-research.js"></script>
+</body>
+</html>
