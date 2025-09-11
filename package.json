@@ -1,0 +1,22 @@
+{
+  "name": "tongue-cancer-hub",
+  "version": "1.0.0",
+  "description": "A comprehensive, educational website designed to inform and support individuals affected by tongue cancer through every stage of their journey.",
+  "main": "main.js",
+  "homepage": "./index.html",
+  "scripts": {
+    "start": "electron .",
+    "build-win": "electron-packager . TongueCancerHub --platform=win32 --arch=x64 --out=dist --overwrite",
+    "build-mac": "electron-packager . TongueCancerHub --platform=darwin --arch=x64 --out=dist --overwrite",
+    "build-linux": "electron-packager . TongueCancerHub --platform=linux --arch=x64 --out=dist --overwrite",
+    "build-all": "electron-packager . TongueCancerHub --all --out=dist --overwrite",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["tongue-cancer", "squamous-cell-carcinoma", "medical-education", "patient-support"],
+  "author": "Tongue Cancer Information Hub",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-packager": "^17.1.2"
+  }
+}
