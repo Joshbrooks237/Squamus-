@@ -562,6 +562,22 @@ holisticStyles.textContent = `
         color: #0c5460;
     }
 
+    .important-warning {
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 6px;
+        padding: 12px;
+        margin-top: 15px;
+        font-size: 0.85rem;
+        color: #856404;
+        line-height: 1.4;
+    }
+
+    .important-warning strong {
+        color: #856404;
+        font-weight: 600;
+    }
+
     .therapy-card ul {
         list-style: none;
         padding: 0;
