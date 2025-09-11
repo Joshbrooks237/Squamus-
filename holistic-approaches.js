@@ -599,7 +599,7 @@ holisticStyles.textContent = `
 
     .eastern-remedies-section > p {
         text-align: center;
-        color: #ecf0f1;
+        color: #bdc3c7;
         font-size: 1.1rem;
         margin-bottom: 40px;
         max-width: 800px;
@@ -642,7 +642,7 @@ holisticStyles.textContent = `
     }
 
     .eastern-remedy-card h3 {
-        color: white;
+        color: #2c3e50;
         margin-bottom: 20px;
         text-align: center;
         font-size: 1.3rem;
@@ -653,12 +653,12 @@ holisticStyles.textContent = `
 
     .eastern-remedy-card h3 i {
         margin-right: 10px;
-        color: #ecf0f1;
+        color: #34495e;
         font-size: 1.2rem;
     }
 
     .eastern-remedy-card .therapy-focus h4 {
-        color: #ecf0f1;
+        color: #34495e;
         margin: 20px 0 10px 0;
         border-bottom: 1px solid rgba(255,255,255,0.3);
         padding-bottom: 5px;
@@ -675,7 +675,7 @@ holisticStyles.textContent = `
         margin-bottom: 8px;
         padding-left: 15px;
         position: relative;
-        color: #bdc3c7;
+        color: #555555;
         font-size: 0.9rem;
         line-height: 1.4;
     }
@@ -714,13 +714,13 @@ holisticStyles.textContent = `
     }
 
     .principle-item h4 {
-        color: #ecf0f1;
+        color: #2c3e50;
         margin-bottom: 10px;
         font-size: 1.1rem;
     }
 
     .principle-item p {
-        color: #bdc3c7;
+        color: #555555;
         font-size: 0.9rem;
         line-height: 1.4;
     }
@@ -752,7 +752,7 @@ holisticStyles.textContent = `
     }
 
     .safety-reminder p {
-        color: #ecf0f1;
+        color: #34495e;
         font-size: 1rem;
         margin-bottom: 15px;
         line-height: 1.5;
@@ -763,7 +763,7 @@ holisticStyles.textContent = `
     }
 
     .safety-reminder ul {
-        color: #bdc3c7;
+        color: #555555;
         padding-left: 20px;
     }
 
